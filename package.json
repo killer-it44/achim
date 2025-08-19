@@ -1,0 +1,12 @@
+{
+  "name": "achim",
+  "version": "1.0.0",
+  "description": "Dumbest CI server ever. Zero dependencies.",
+  "scripts": {
+    "start": "node achim.js"
+  },
+  "repository": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
