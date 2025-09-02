@@ -1,5 +1,4 @@
-'use strict'
-const { spawnSync } = require('child_process')
+const { spawnSync } = import('child_process')
 const http = require('http')
 const crypto = require('crypto')
 
@@ -34,9 +33,10 @@ const server = http.createServer(async function (req, res) {
         if (!body.ref.match(process.env.ACHIM_BRANCH_FILTER || 'refs/heads/main')) {
             return console.log(`Branch ${body.ref} is not tracked, ignoring`)
         }
-        const workDir = `${process.env.ACHIM_PIPELINE_WORKDIR || process.cwd()}/workspace`
-        const url = new URL(body.repository.clone_url), cred = [process.env.ACHIM_GIT_USER, process.env.ACHIM_GIT_TOKEN]
-        const cloneUrlWithCreds = `${url.protocol}//${cred[0]}:${cred[1]}@${url.host}${url.pathname}`
+        const workDir = `${process.env.ACHIM_PIPELINE_WORKDIR || process.cwd()}/current`
+        const cred = process.env.ACHIM_GIT_USER ? `${process.env.ACHIM_GIT_USER}:${process.env.ACHIM_GIT_TOKEN}@` : ''
+        const url = new URL(body.repository.clone_url)
+        const cloneUrlWithCreds = `${url.protocol}//${cred}${url.host}${url.pathname}`
         spawnSync('rm', ['-rf', workDir], { stdio: 'inherit' })
         spawnSync('git', ['clone', cloneUrlWithCreds, workDir], { stdio: 'inherit' })
         spawnSync(process.env.ACHIM_PIPELINE_COMMAND || './pipeline.sh', [], { cwd: workDir, stdio: 'inherit' })
