@@ -1,7 +1,9 @@
 # Achim
+
 Dumbest Continuous Delivery server ever. Zero dependencies. 50 lines of code.
 
 ## Quickstart
+
 _You need Node.js and Git on your target machine, both maintained on the target machine's PATH_
 - Copy [`achim.js`](achim.js) to your target machine and run `node achim.js`, Achim will listen on port 3000
 - Configure a [webhook](https://developer.github.com/webhooks/creating/) for your repository, use the root URL of your Achim instance + `application/json` format
@@ -28,6 +30,7 @@ None of the below options are mandatory. All have meaningful defaults / fallback
 Achim will forward environment variables from its own process to your pipeline. So the simplest way is to provide your credentials to your Achim process as env variables, then they will be accessible from within your pipeline. 
 
 ## FAQ
+
 TL;DR: the features you're asking for will never come. Cause you can solve it otherwise. [And better](#inspiration). Deal with it.
 
 - Does Achim have a browser UI?
@@ -46,18 +49,15 @@ TL;DR: the features you're asking for will never come. Cause you can solve it ot
   - Answer: Still no. Your problem if you have so many developers sharing the same code base. Ever heard of Conway's law, or about Microservice architecture? Fix your org setup & code dependencies. Achim will not offer features that make it convenient to live with bad code and org setup, cause then these things don't get fixed. As an alternative, there are a lot of Continuous Delivery systems and services out there which take money for features allowing you to keep your broken approach to software development (selling of indulgences).
 - Can you offer some reporting capabilities, e.g. store test results etc?
   - Answer: Nope. You can do that yourself as part of your pipeline. Then you're free to use whatever repository/db technology to store your stuff. This gives you full control over the data and the query language, so that you can get just the insight you need. And there's excellent dashboard tools out there to give you nice visualizations.
-- How about support for specific branches, e.g. release branches?
-  - Answer: Nope. "main" is a good default, and if you have maintenance branches, that's your problem. Fix your development approach towards true continuous delivery, so that you only need a "main" branch. If you need a different branch name in your project, feel free to adjust the filtr line in [achim.js](achim.js) - or make it configurable through a file or startup parameter, I'd happily merge your PR!
-- And how about PR branches?
-  - Answer: Nope. If you want to use PRs, that's ok, feel free to do so. But Achim doesn't care. When you merge your PR into main, Achim will do his job, and if you mess things up, the pipeline will notify you fast. Fix it then. You are a small team and this won't be an issue. If you're not a small team - see above.
 - Can logging be configured? 
   - Answer: Nope. Achim logs to stdio, like modern cloud apps do. This is good for local development. And in production, [use a proper tool like systemd](#inspiration) which digests stdio very well, and gives you good log management.
-- Does Achim aspire to replace Jenkins?
+- Does Achim aspire to replace other tools like Jenkins, Github Actions etc.?
   - Answer: Nope. Many people still love Jenkins and that's ok. No hard feelings. I and some colleagues just did this in our spare time to show that most CD servers tend to be bloated monsters that don't do much after all. Or rather, many of the things they do, they better shouldn't. If you want to play around with Achim, I don't mind either.
 - Does Achim have a logo?
   - Answer: [Of course](achim.asciiart).
 
 ## Inspiration
+
 Above we told most features will not be part of Achim since you can solve it otherwise. Here some ideas how this can be done:
 
 - [Configure a Node.js app as service using systemd](https://nodesource.com/blog/running-your-node-js-app-with-systemd-part-1/) - note you also need to [configure the working directory](https://www.digitalocean.com/community/questions/trying-to-change-workingdirectory-of-systemd-service-unit)!
